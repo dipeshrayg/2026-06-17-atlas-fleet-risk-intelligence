@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Fleet Risk Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Persistent App Shell -->
+        <header class="topbar">
+            <div class="branding">
+                <h1>Atlas Fleet Risk Intelligence</h1>
+            </div>
+            <button class="hamburger" aria-label="Toggle sidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#view-overview" aria-label="Go to Fleet Overview">Fleet Overview</a></li>
+                    <li><a href="#view-risk-assessment" aria-label="Go to Risk Assessment">Risk Assessment</a></li>
+                    <li><a href="#view-settings" aria-label="Go to Settings">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Fleet Overview View -->
+            <section id="view-overview" class="view" aria-live="polite">
+                <h2>Fleet Overview</h2>
+                <div id="fleet-overview-chart-container">
+                    <canvas id="fleet-overview-chart" width="800" height="400" aria-label="Fleet Overview Chart"></canvas>
+                </div>
+                <div class="metrics">
+                    <div>
+                        <strong>Total Vehicles:</strong> <span id="total-vehicles" aria-live="polite">0</span>
+                    </div>
+                    <div>
+                        <strong>Active Risks:</strong> <span id="active-risks" aria-live="polite">0</span>
+                    </div>
+                </div>
+                <button id="refresh-metrics" aria-label="Refresh Fleet Metrics">Refresh Metrics</button>
+            </section>
+
+            <!-- Risk Assessment View -->
+            <section id="view-risk-assessment" class="view hidden" aria-live="polite">
+                <h2>Risk Assessment</h2>
+                <div class="controls">
+                    <label for="risk-level-filter">Risk Level:
+                        <select id="risk-level-filter" aria-label="Select risk level filter">
+                            <option value="all">All</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+                    <button id="refresh-risk-data" aria-label="Refresh Risk Data">Refresh Data</button>
+                </div>
+                <table class="data-table" id="risk-assessment-table" aria-label="Risk Assessment Table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Vehicle ID</th>
+                            <th scope="col">Risk Level</th>
+                            <th scope="col">Last Incident</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be rendered dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view hidden">
+                <h2>Settings</h2>
+                <form id="settings-form">
+                    <label for="update-interval">Update Interval (min):
+                        <input type="number" id="update-interval" name="update-interval" min="1" value="5" required aria-label="Set update interval in minutes">
+                    </label>
+                    <button type="submit" aria-label="Save Settings">Save Settings</button>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
